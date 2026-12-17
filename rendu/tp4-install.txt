@@ -1,0 +1,37 @@
+### tp4-install.txt — Lot 1 : serveur Zabbix 7.0 sur adm (2026-12-18 00:08:15)
+
+$ zabbix_server -V | head -1
+zabbix_server (Zabbix) 7.0.32
+
+$ sudo ss -lntp | grep -E "10050|10051|8080|3306"
+LISTEN 0      80         127.0.0.1:3306       0.0.0.0:*    users:(("mariadbd",pid=12701,fd=20))
+LISTEN 0      511          0.0.0.0:8080       0.0.0.0:*    users:(("nginx",pid=13147,fd=5),("nginx",pid=13145,fd=5))
+LISTEN 0      4096         0.0.0.0:10051      0.0.0.0:*    users:(("zabbix_server",pid=13261,fd=10),("zabbix_server",pid=13260,fd=10),("zabbix_server",pid=13259,fd=10),("zabbix_server",pid=13258,fd=10),("zabbix_server",pid=13255,fd=10),("zabbix_server",pid=13254,fd=10),("zabbix_server",pid=13250,fd=10),("zabbix_server",pid=13249,fd=10),("zabbix_server",pid=13248,fd=10),("zabbix_server",pid=13237,fd=10),("zabbix_server",pid=13236,fd=10),("zabbix_server",pid=13235,fd=10),("zabbix_server",pid=13234,fd=10),("zabbix_server",pid=13233,fd=10),("zabbix_server",pid=13232,fd=10),("zabbix_server",pid=13231,fd=10),("zabbix_server",pid=13230,fd=10),("zabbix_server",pid=13229,fd=10),("zabbix_server",pid=13228,fd=10),("zabbix_server",pid=13227,fd=10),("zabbix_server",pid=13226,fd=10),("zabbix_server",pid=13225,fd=10),("zabbix_server",pid=13224,fd=10),("zabbix_server",pid=13223,fd=10),("zabbix_server",pid=13222,fd=10),("zabbix_server",pid=13216,fd=10),("zabbix_server",pid=13215,fd=10),("zabbix_server",pid=13187,fd=10),("zabbix_server",pid=13186,fd=10),("zabbix_server",pid=13185,fd=10),("zabbix_server",pid=13184,fd=10),("zabbix_server",pid=13183,fd=10),("zabbix_server",pid=13182,fd=10),("zabbix_server",pid=13181,fd=10),("zabbix_server",pid=13180,fd=10),("zabbix_server",pid=13179,fd=10),("zabbix_server",pid=13178,fd=10),("zabbix_server",pid=13176,fd=10),("zabbix_server",pid=13175,fd=10),("zabbix_server",pid=13174,fd=10),("zabbix_server",pid=13173,fd=10),("zabbix_server",pid=13172,fd=10),("zabbix_server",pid=13171,fd=10),("zabbix_server",pid=13170,fd=10),("zabbix_server",pid=13169,fd=10),("zabbix_server",pid=13168,fd=10),("zabbix_server",pid=13167,fd=10),("zabbix_server",pid=13166,fd=10),("zabbix_server",pid=13152,fd=10),("zabbix_server",pid=13151,fd=10),("zabbix_server",pid=13148,fd=10))
+LISTEN 0      4096            [::]:10051         [::]:*    users:(("zabbix_server",pid=13261,fd=11),("zabbix_server",pid=13260,fd=11),("zabbix_server",pid=13259,fd=11),("zabbix_server",pid=13258,fd=11),("zabbix_server",pid=13255,fd=11),("zabbix_server",pid=13254,fd=11),("zabbix_server",pid=13250,fd=11),("zabbix_server",pid=13249,fd=11),("zabbix_server",pid=13248,fd=11),("zabbix_server",pid=13237,fd=11),("zabbix_server",pid=13236,fd=11),("zabbix_server",pid=13235,fd=11),("zabbix_server",pid=13234,fd=11),("zabbix_server",pid=13233,fd=11),("zabbix_server",pid=13232,fd=11),("zabbix_server",pid=13231,fd=11),("zabbix_server",pid=13230,fd=11),("zabbix_server",pid=13229,fd=11),("zabbix_server",pid=13228,fd=11),("zabbix_server",pid=13227,fd=11),("zabbix_server",pid=13226,fd=11),("zabbix_server",pid=13225,fd=11),("zabbix_server",pid=13224,fd=11),("zabbix_server",pid=13223,fd=11),("zabbix_server",pid=13222,fd=11),("zabbix_server",pid=13216,fd=11),("zabbix_server",pid=13215,fd=11),("zabbix_server",pid=13187,fd=11),("zabbix_server",pid=13186,fd=11),("zabbix_server",pid=13185,fd=11),("zabbix_server",pid=13184,fd=11),("zabbix_server",pid=13183,fd=11),("zabbix_server",pid=13182,fd=11),("zabbix_server",pid=13181,fd=11),("zabbix_server",pid=13180,fd=11),("zabbix_server",pid=13179,fd=11),("zabbix_server",pid=13178,fd=11),("zabbix_server",pid=13176,fd=11),("zabbix_server",pid=13175,fd=11),("zabbix_server",pid=13174,fd=11),("zabbix_server",pid=13173,fd=11),("zabbix_server",pid=13172,fd=11),("zabbix_server",pid=13171,fd=11),("zabbix_server",pid=13170,fd=11),("zabbix_server",pid=13169,fd=11),("zabbix_server",pid=13168,fd=11),("zabbix_server",pid=13167,fd=11),("zabbix_server",pid=13166,fd=11),("zabbix_server",pid=13152,fd=11),("zabbix_server",pid=13151,fd=11),("zabbix_server",pid=13148,fd=11))
+LISTEN 0      4096               *:10050            *:*    users:(("zabbix_agent2",pid=13266,fd=7))
+
+$ sudo tail -20 /var/log/zabbix/zabbix_server.log
+ 13250:20261218:000741.867 server #44 started [odbc poller #1]
+ 13254:20261218:000741.874 server #45 started [http agent poller #1]
+ 13255:20261218:000741.875 server #46 started [agent poller #1]
+ 13254:20261218:000741.875 thread started
+ 13255:20261218:000741.875 thread started
+ 13259:20261218:000741.880 server #48 started [configuration syncer worker #1]
+ 13260:20261218:000741.882 server #49 started [internal poller #1]
+ 13258:20261218:000741.883 server #47 started [snmp poller #1]
+ 13261:20261218:000741.884 server #50 started [proxy group manager #1]
+ 13258:20261218:000741.884 thread started
+ 13180:20261218:000743.809 item "Zabbix server:zabbix[process,java poller,avg,busy]" became not supported: No "java poller" processes started.
+ 13180:20261218:000747.890 item "Zabbix server:zabbix[process,snmp trapper,avg,busy]" became not supported: No "snmp trapper" processes started.
+ 13180:20261218:000747.890 item "Zabbix server:zabbix[process,ipmi manager,avg,busy]" became not supported: No "ipmi manager" processes started.
+ 13255:20261218:000748.879 enabling Zabbix agent checks on host "Zabbix server": interface became available
+ 13180:20261218:000748.926 item "Zabbix server:zabbix[process,vmware collector,avg,busy]" became not supported: No "vmware collector" processes started.
+ 13255:20261218:000749.878 Zabbix agent item "system.cpu.util[,system]" on host "Zabbix server" failed: first network error, wait for 15 seconds
+ 13180:20261218:000756.032 item "Zabbix server:zabbix[vmware,buffer,pused]" became not supported: No "vmware collector" processes started.
+ 13180:20261218:000758.949 item "Zabbix server:zabbix[process,report writer,avg,busy]" became not supported: No "report writer" processes started.
+ 13180:20261218:000759.983 item "Zabbix server:zabbix[process,report manager,avg,busy]" became not supported: No "report manager" processes started.
+ 13255:20261218:000804.879 resuming Zabbix agent checks on host "Zabbix server": connection restored
+
+$ sudo mysql -e "SELECT COUNT(*) FROM information_schema.tables WHERE table_schema='zabbix';"
+COUNT(*)
+203
