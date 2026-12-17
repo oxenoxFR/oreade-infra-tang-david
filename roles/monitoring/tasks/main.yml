@@ -1,0 +1,44 @@
+- name: Ajouter le depot Zabbix 7.0 LTS
+  ansible.builtin.apt:
+    deb: "{{ zabbix_release_url }}"
+    state: present
+
+- name: Installer l'agent Zabbix 2
+  ansible.builtin.apt:
+    name: zabbix-agent2
+    state: present
+    update_cache: true
+    cache_valid_time: 3600
+
+- name: Deposer la configuration de l'agent
+  ansible.builtin.template:
+    src: zabbix_agent2.conf.j2
+    dest: /etc/zabbix/zabbix_agent2.conf
+    owner: root
+    group: zabbix
+    mode: "0640"
+  notify: Redemarrer zabbix-agent2
+
+- name: Deposer les cles maison du cluster
+  ansible.builtin.copy:
+    src: oreade-cluster.conf
+    dest: /etc/zabbix/zabbix_agent2.d/oreade-cluster.conf
+    owner: root
+    group: root
+    mode: "0644"
+  notify: Redemarrer zabbix-agent2
+
+- name: Autoriser zabbix a lire l'appartenance au cluster (crm_node -p uniquement)
+  ansible.builtin.template:
+    src: sudoers-zabbix-cluster.j2
+    dest: /etc/sudoers.d/zabbix-cluster
+    owner: root
+    group: root
+    mode: "0440"
+    validate: "visudo -cf %s"
+
+- name: L'agent tourne en permanence sur chaque noeud (contrairement a nginx)
+  ansible.builtin.systemd:
+    name: zabbix-agent2
+    enabled: true
+    state: started
