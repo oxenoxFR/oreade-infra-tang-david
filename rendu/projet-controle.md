@@ -45,6 +45,6 @@ Captures : `captures/08-declencheurs-corriges.png` et `captures/09-controle-basc
 
 Si je dois mettre à jour n1, je mets le site sur n2 et l'alerte va sonner pour rien.
 
-Défaut vu au premier test et corrigé : l'expression demandait aussi qu'un seul noeud porte la VIP au moment de la mesure. Comme Zabbix lit n1 et n2 à une seconde d'écart, l'alerte s'est fermée puis rouverte pendant le retour sur n1. Cette condition a été retirée, et au deuxième test il n'y a eu qu'une seule alerte.
+J'ai vu un défaut au premier test, corrigé avec l'aide de Claude : mon expression demandait aussi qu'un seul noeud porte la VIP au moment de la mesure. Comme Zabbix lit n1 et n2 à une seconde d'écart, l'alerte s'est fermée puis rouverte pendant le retour sur n1. J'ai fait retirer cette condition, et au deuxième test il n'y a eu qu'une seule alerte.
 
 Pour limiter ça, je déclare une maintenance sur n1 et n2 dans Zabbix avant de déplacer le site. Je ne la laisse pas active toute la semaine, sinon on rate les vraies alertes.

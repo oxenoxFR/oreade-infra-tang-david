@@ -1,6 +1,6 @@
 # Post-mortem ORE-2042 : split-brain
 
-Panne injectée sur mon lab avec l'aide de Claude, comme exercice. Les personnes ne sont pas en cause : on cherche ce qui a rendu la panne possible.
+J'ai fait injecter cette panne sur mon lab par Claude, comme exercice. Claude a retiré la panne et m'a aidé à rédiger ce document. Les personnes ne sont pas en cause : je cherche ce qui a rendu la panne possible.
 
 ## 1. Résumé
 Le 18/12/2026 à 09:33, une règle de pare-feu a bloqué le port 5405 (Corosync) sur n1 et n2. Les deux noeuds ont perdu le contact et ont porté la VIP en même temps. La règle a été retirée à 10:09:47 et le cluster s'est reformé à 10:09:50.
@@ -36,14 +36,14 @@ Le 18/12/2026 à 09:33, une règle de pare-feu a bloqué le port 5405 (Corosync)
 3. Pourquoi n2 a-t-il pris la VIP alors que n1 l'avait encore ? Il croit que n1 est mort, donc il prend la VIP.
 4. Pourquoi rien ne l'en a empêché ? Rien ne vérifie si n1 est vraiment mort : `stonith-enabled: false` et `no-quorum-policy: ignore` dans `pcs property config`, et pas d'arbitre.
 
-**Cause racine** : rien ne vérifie si n1 est vraiment mort. Le pare-feu n'est que la cause déclenchante : une autre coupure du réseau entre n1 et n2 donnerait le même résultat.
+**Cause racine** : dans mon cluster, rien ne vérifie si n1 est vraiment mort. Le pare-feu n'est que la cause déclenchante : une autre coupure du réseau entre n1 et n2 donnerait le même résultat.
 
 ## 5. Détection
-Zabbix a vu le problème tout seul : « Cluster dégradé » 12 secondes après le début, « Split-brain suspecté » après 45 secondes.
+Ma supervision Zabbix a vu le problème toute seule : « Cluster dégradé » 12 secondes après le début, « Split-brain suspecté » après 45 secondes.
 
 ## 6. Ce qui a bien ou mal fonctionné
 - Bien : les alertes sont parties en moins d'une minute, et le relevé a montré les deux adresses MAC et le pare-feu.
-- Mal : 24 minutes entre l'alerte et le premier relevé, et 36 minutes avant la réparation.
+- Mal : j'ai mis 24 minutes entre l'alerte et le premier relevé, et 36 minutes avant la réparation.
 
 ## 7. Actions correctives
 
