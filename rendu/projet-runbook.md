@@ -13,6 +13,7 @@ Lab : adm = 192.168.56.10 (Zabbix), n1 = 192.168.56.11, n2 = 192.168.56.12, VIP 
 1. `curl -s -m 5 http://192.168.56.100/health` depuis adm : répond `ok`
 2. `sudo pcs status` sur n1 : n1 et n2 `Online`, `oreade_vip` et `oreade_nginx` `Started` sur le même noeud
 3. `ip -4 addr show enp0s8` sur n1 et sur n2 : l'adresse 192.168.56.100 est sur un seul des deux
+4. `sudo nft -a list ruleset` sur le noeud qui a la VIP : aucune règle ne bloque le port 80 (ajouté après ORE-2041)
 
 **Actions autorisées** sans escalade : si `pcs status` affiche `Stopped (disabled)`, vérifier qui l'a arrêté et pourquoi, puis relancer : `sudo pcs resource enable oreade_web` sur n1.
 
@@ -31,6 +32,7 @@ Lab : adm = 192.168.56.10 (Zabbix), n1 = 192.168.56.11, n2 = 192.168.56.12, VIP 
 1. `ip -4 addr show enp0s8` sur n1 et sur n2 : l'adresse 192.168.56.100 est sur un seul des deux
 2. `sudo corosync-cfgtool -s` sur n1 et sur n2 : l'autre noeud est `connected`
 3. `sudo pcs status` sur n1 : n1 et n2 `Online`, `oreade_vip` et `oreade_nginx` `Started` sur le même noeud
+4. `sudo nft -a list ruleset` sur n1 et sur n2 : aucune règle ne bloque le port 5405, celui de Corosync (ajouté après ORE-2042)
 
 **Actions autorisées** sans escalade : regarder et noter ce que voient n1, n2 et adm, sans rien modifier.
 
@@ -67,6 +69,7 @@ Lab : adm = 192.168.56.10 (Zabbix), n1 = 192.168.56.11, n2 = 192.168.56.12, VIP 
 1. `curl -s -m 5 http://192.168.56.100/health` depuis adm : répond `ok`
 2. `ip -4 addr show enp0s8` sur n1 et sur n2 : l'adresse 192.168.56.100 est sur un seul des deux
 3. `sudo pcs status` sur n1 : n1 et n2 `Online`, `oreade_vip` et `oreade_nginx` `Started` sur le même noeud
+4. `ansible-playbook site.yml --check --diff` sur adm, compte oreade, dans `~/oreade-infra` : `changed=0` sur n1 et n2, donc les deux noeuds servent la même version (ajouté après ORE-2043)
 
 **Actions autorisées** sans escalade : vérifier que le site répond et noter l'heure.
 

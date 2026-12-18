@@ -33,10 +33,10 @@ Le 18/12/2026 à 09:33, une règle de pare-feu a bloqué le port 5405 (Corosync)
 **Cinq pourquoi** :
 1. Pourquoi deux noeuds portaient-ils la VIP ? Parce que n1 et n2 ne se parlaient plus.
 2. Pourquoi ne se parlaient-ils plus ? Parce que le port 5405 était bloqué.
-3. Pourquoi n2 a-t-il pris la VIP alors que n1 l'avait encore ? A COMPLETER
-4. Pourquoi rien ne l'en a empêché ? A COMPLETER
+3. Pourquoi n2 a-t-il pris la VIP alors que n1 l'avait encore ? Il croit que n1 est mort, donc il prend la VIP.
+4. Pourquoi rien ne l'en a empêché ? Rien ne vérifie si n1 est vraiment mort : `stonith-enabled: false` et `no-quorum-policy: ignore` dans `pcs property config`, et pas d'arbitre.
 
-**Cause racine** : A COMPLETER
+**Cause racine** : rien ne vérifie si n1 est vraiment mort. Le pare-feu n'est que la cause déclenchante : une autre coupure du réseau entre n1 et n2 donnerait le même résultat.
 
 ## 5. Détection
 Zabbix a vu le problème tout seul : « Cluster dégradé » 12 secondes après le début, « Split-brain suspecté » après 45 secondes.
@@ -47,7 +47,12 @@ Zabbix a vu le problème tout seul : « Cluster dégradé » 12 secondes après 
 
 ## 7. Actions correctives
 
-A COMPLETER
+| Action | Responsable | Échéance |
+|---|---|---|
+| Activer le fencing (STONITH) : éteindre l'autre noeud avant de prendre sa place | David Tang | 08/01/2027 |
+| Ajouter un arbitre (qdevice) sur adm | David Tang | 08/01/2027 |
+| Gérer le pare-feu avec Ansible, port 5405 ouvert entre n1 et n2 | David Tang | 15/01/2027 |
+| Non technique : prévenir l'équipe avant de toucher au pare-feu | David Tang | 21/12/2026 |
 
 ## 8. Leçons
-A COMPLETER
+J'ai appris que quand un noeud n'entend plus l'autre, ça ne veut pas dire qu'il est mort, donc il faut vérifier avant de prendre la VIP.
