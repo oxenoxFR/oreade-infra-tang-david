@@ -14,7 +14,7 @@ Lab : adm = 192.168.56.10 (Zabbix), n1 = 192.168.56.11, n2 = 192.168.56.12, VIP 
 2. `sudo pcs status` sur n1 : n1 et n2 `Online`, `oreade_vip` et `oreade_nginx` `Started` sur le même noeud
 3. `ip -4 addr show enp0s8` sur n1 et sur n2 : l'adresse 192.168.56.100 est sur un seul des deux
 
-**Actions autorisées** sans escalade : A COMPLETER
+**Actions autorisées** sans escalade : si `pcs status` affiche `Stopped (disabled)`, vérifier qui l'a arrêté et pourquoi, puis relancer : `sudo pcs resource enable oreade_web` sur n1.
 
 **À ne surtout pas faire** : redémarrer les VM « pour voir » : on ne sait plus d'où ça vient et ça peut revenir.
 
@@ -32,7 +32,7 @@ Lab : adm = 192.168.56.10 (Zabbix), n1 = 192.168.56.11, n2 = 192.168.56.12, VIP 
 2. `sudo corosync-cfgtool -s` sur n1 et sur n2 : l'autre noeud est `connected`
 3. `sudo pcs status` sur n1 : n1 et n2 `Online`, `oreade_vip` et `oreade_nginx` `Started` sur le même noeud
 
-**Actions autorisées** sans escalade : A COMPLETER
+**Actions autorisées** sans escalade : regarder et noter ce que voient n1, n2 et adm, sans rien modifier.
 
 **À ne surtout pas faire** : forcer le service sur les deux noeuds : les clients tombent sur l'un ou l'autre, au hasard. Ne pas redémarrer les VM non plus, on ne sait plus d'où ça vient.
 
@@ -40,7 +40,7 @@ Lab : adm = 192.168.56.10 (Zabbix), n1 = 192.168.56.11, n2 = 192.168.56.12, VIP 
 
 ## Alerte : Cluster dégradé — sévérité High
 
-**Ce que ça veut dire** : A COMPLETER
+**Ce que ça veut dire** : il ne reste qu'un noeud, donc plus de secours.
 
 **Impact client probable** : aucun. Le site marche sur l'autre noeud.
 
@@ -58,7 +58,7 @@ Lab : adm = 192.168.56.10 (Zabbix), n1 = 192.168.56.11, n2 = 192.168.56.12, VIP 
 
 ## Alerte : Bascule de la VIP — sévérité Warning
 
-**Ce que ça veut dire** : A COMPLETER
+**Ce que ça veut dire** : le site a changé de noeud.
 
 **Impact client probable** : dégradé. Une petite coupure de quelques secondes.
 
