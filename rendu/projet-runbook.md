@@ -4,7 +4,7 @@ Lab : adm = 192.168.56.10 (Zabbix), n1 = 192.168.56.11, n2 = 192.168.56.12, VIP 
 
 ## Alerte : VIP indisponible — sévérité Disaster
 
-**Ce que ça veut dire** : A COMPLETER
+**Ce que ça veut dire** : l'adresse du site ne répond plus.
 
 **Impact client probable** : service coupé. Le client a une erreur, plus de site.
 
@@ -22,7 +22,7 @@ Lab : adm = 192.168.56.10 (Zabbix), n1 = 192.168.56.11, n2 = 192.168.56.12, VIP 
 
 ## Alerte : Split-brain suspecté — sévérité Disaster
 
-**Ce que ça veut dire** : A COMPLETER
+**Ce que ça veut dire** : aucun noeud ne porte l'adresse du site, ou les deux la portent.
 
 **Impact client probable** : données incohérentes. Le client voit des pages différentes.
 
@@ -50,7 +50,7 @@ Lab : adm = 192.168.56.10 (Zabbix), n1 = 192.168.56.11, n2 = 192.168.56.12, VIP 
 2. `sudo pcs status` sur n1 : n1 et n2 `Online`, `oreade_vip` et `oreade_nginx` `Started` sur le même noeud
 3. `sudo corosync-quorumtool -s` sur n1 : `Quorate: Yes` et `Total votes: 2`
 
-**Actions autorisées** sans escalade : A COMPLETER
+**Actions autorisées** sans escalade : vérifier que le site répond, et noter l'heure et le noeud perdu.
 
 **À ne surtout pas faire** : redémarrer le noeud qui reste : le site est coupé, il n'y a plus personne pour prendre le relais.
 
@@ -68,7 +68,7 @@ Lab : adm = 192.168.56.10 (Zabbix), n1 = 192.168.56.11, n2 = 192.168.56.12, VIP 
 2. `ip -4 addr show enp0s8` sur n1 et sur n2 : l'adresse 192.168.56.100 est sur un seul des deux
 3. `sudo pcs status` sur n1 : n1 et n2 `Online`, `oreade_vip` et `oreade_nginx` `Started` sur le même noeud
 
-**Actions autorisées** sans escalade : A COMPLETER
+**Actions autorisées** sans escalade : vérifier que le site répond et noter l'heure.
 
 **À ne surtout pas faire** : remettre tout de suite le site sur n1 : il faut d'abord chercher pourquoi n1 a planté.
 
