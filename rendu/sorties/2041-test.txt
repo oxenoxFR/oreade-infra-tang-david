@@ -1,0 +1,12 @@
+12:06:27
+depuis adm : HTTP 000
+2026-12-18 12:05:13 | astreinte | PROBLEM: VIP indisponible | severite=Disaster hote=Zabbix server debut=2026.12.18 12:05:12
+12:06:31
+ok
+table inet filtre { # handle 2
+	chain entree { # handle 1
+		type filter hook input priority filter; policy accept;
+		iifname "enp0s8" tcp dport 80 drop # handle 2
+	}
+}
+active

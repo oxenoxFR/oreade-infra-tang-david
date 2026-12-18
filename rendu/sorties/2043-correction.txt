@@ -1,0 +1,84 @@
+
+PLAY [Etat attendu des noeuds web Oreade] **************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [n2]
+ok: [n1]
+
+TASK [Collecter l'etat des services] *******************************************
+ok: [n2]
+ok: [n1]
+
+TASK [Appliquer le role web] ***************************************************
+
+TASK [web : Installer les paquets du front web] ********************************
+ok: [n2]
+ok: [n1]
+
+TASK [web : Creer la racine web et le repertoire d'uploads] ********************
+ok: [n2] => (item=/var/www/oreade)
+ok: [n1] => (item=/var/www/oreade)
+ok: [n2] => (item=/var/www/oreade/uploads)
+ok: [n1] => (item=/var/www/oreade/uploads)
+
+TASK [web : Deposer la page applicative] ***************************************
+ok: [n1]
+changed: [n2]
+
+TASK [web : Regler le nombre de connexions par worker nginx] *******************
+ok: [n2]
+ok: [n1]
+
+TASK [web : Deposer la configuration du site] **********************************
+ok: [n1]
+changed: [n2]
+
+TASK [web : Activer le site Oreade] ********************************************
+ok: [n1]
+ok: [n2]
+
+TASK [web : Desactiver le site par defaut] *************************************
+ok: [n1]
+ok: [n2]
+
+TASK [web : Interdire le demarrage de nginx par systemd (le cluster en a la charge)] ***
+ok: [n2]
+ok: [n1]
+
+TASK [web : Controler la syntaxe de la configuration nginx produite] ***********
+ok: [n1]
+ok: [n2]
+
+RUNNING HANDLER [web : Recharger nginx] ****************************************
+changed: [n2]
+
+PLAY [Supervision des noeuds du cluster] ***************************************
+
+TASK [monitoring : Ajouter le depot Zabbix 7.0 LTS] ****************************
+ok: [n2]
+ok: [n1]
+
+TASK [monitoring : Installer l'agent Zabbix 2] *********************************
+ok: [n1]
+ok: [n2]
+
+TASK [monitoring : Deposer la configuration de l'agent] ************************
+ok: [n1]
+ok: [n2]
+
+TASK [monitoring : Deposer les cles maison du cluster] *************************
+ok: [n1]
+ok: [n2]
+
+TASK [monitoring : Autoriser zabbix a lire l'appartenance au cluster (crm_node -p uniquement)] ***
+ok: [n2]
+ok: [n1]
+
+TASK [monitoring : L'agent tourne en permanence sur chaque noeud (contrairement a nginx)] ***
+ok: [n1]
+ok: [n2]
+
+PLAY RECAP *********************************************************************
+n1                         : ok=17   changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+n2                         : ok=18   changed=3    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+

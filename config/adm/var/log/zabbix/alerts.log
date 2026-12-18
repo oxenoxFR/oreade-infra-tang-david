@@ -1,0 +1,30 @@
+2026-12-18 00:39:42 | astreinte | PROBLEM: VIP indisponible | severite=Disaster hote=Zabbix server debut=2026.12.18 00:39:42
+2026-12-18 00:39:43 | astreinte | PROBLEM: Split-brain suspecté | severite=Disaster hote=n1 debut=2026.12.18 00:39:42
+2026-12-18 00:40:09 | astreinte | RESOLVED: VIP indisponible | hote=Zabbix server duree=27s fin=2026.12.18 00:40:09
+2026-12-18 00:40:12 | astreinte | RESOLVED: Split-brain suspecté | hote=n1 duree=30s fin=2026.12.18 00:40:12
+2026-12-18 00:45:12 | astreinte | PROBLEM: Split-brain suspecté | severite=Disaster hote=n1 debut=2026.12.18 00:45:12
+2026-12-18 00:45:14 | astreinte | RESOLVED: Split-brain suspecté | hote=n1 duree=1s fin=2026.12.18 00:45:13
+2026-12-18 00:45:14 | astreinte | PROBLEM: Bascule de la VIP | severite=Warning hote=n1 debut=2026.12.18 00:45:13
+2026-12-18 00:45:43 | astreinte | PROBLEM: Split-brain suspecté | severite=Disaster hote=n1 debut=2026.12.18 00:45:42
+2026-12-18 00:45:43 | astreinte | RESOLVED: Bascule de la VIP | hote=n1 duree=29s fin=2026.12.18 00:45:42
+2026-12-18 00:45:44 | astreinte | PROBLEM: Bascule de la VIP | severite=Warning hote=n1 debut=2026.12.18 00:45:43
+2026-12-18 00:45:47 | astreinte | RESOLVED: Split-brain suspecté | hote=n1 duree=1s fin=2026.12.18 00:45:43
+2026-12-18 00:50:43 | astreinte | RESOLVED: Bascule de la VIP | hote=n1 duree=4m 59s fin=2026.12.18 00:50:42
+2026-12-18 00:51:13 | astreinte | PROBLEM: Bascule de la VIP | severite=Warning hote=n1 debut=2026.12.18 00:51:13
+2026-12-18 00:56:13 | astreinte | RESOLVED: Bascule de la VIP | hote=n1 duree=5m 0s fin=2026.12.18 00:56:13
+2026-12-18 00:59:09 | astreinte | PROBLEM: VIP indisponible | severite=Disaster hote=Zabbix server debut=2026.12.18 00:59:09
+2026-12-18 00:59:42 | astreinte | PROBLEM: Split-brain suspecté | severite=Disaster hote=n1 debut=2026.12.18 00:59:42
+2026-12-18 01:00:10 | astreinte | RESOLVED: VIP indisponible | hote=Zabbix server duree=1m 0s fin=2026.12.18 01:00:09
+2026-12-18 01:00:13 | astreinte | RESOLVED: Split-brain suspecté | hote=n1 duree=30s fin=2026.12.18 01:00:12
+2026-12-18 01:25:42 | astreinte | PROBLEM: VIP indisponible | severite=Disaster hote=Zabbix server debut=2026.12.18 01:25:42
+2026-12-18 01:26:09 | astreinte | RESOLVED: VIP indisponible | hote=Zabbix server duree=27s fin=2026.12.18 01:26:09
+2026-12-18 09:33:40 | astreinte | PROBLEM: Cluster dégradé | severite=High hote=n1 debut=2026.12.18 09:33:40
+2026-12-18 09:33:43 | astreinte | PROBLEM: Bascule de la VIP | severite=Warning hote=n1 debut=2026.12.18 09:33:43
+2026-12-18 09:34:13 | astreinte | PROBLEM: Split-brain suspecté | severite=Disaster hote=n1 debut=2026.12.18 09:34:13
+2026-12-18 10:10:12 | astreinte | RESOLVED: Cluster dégradé | hote=n1 duree=36m 31s fin=2026.12.18 10:10:11
+2026-12-18 10:10:13 | astreinte | RESOLVED: Split-brain suspecté | hote=n1 duree=36m 0s fin=2026.12.18 10:10:13
+2026-12-18 10:15:12 | astreinte | RESOLVED: Bascule de la VIP | hote=n1 duree=41m 29s fin=2026.12.18 10:15:12
+2026-12-18 12:05:13 | astreinte | PROBLEM: VIP indisponible | severite=Disaster hote=Zabbix server debut=2026.12.18 12:05:12
+2026-12-18 12:06:40 | astreinte | RESOLVED: VIP indisponible | hote=Zabbix server duree=1m 27s fin=2026.12.18 12:06:39
+2026-12-18 12:07:13 | astreinte | PROBLEM: Bascule de la VIP | severite=Warning hote=n1 debut=2026.12.18 12:07:13
+2026-12-18 12:12:43 | astreinte | RESOLVED: Bascule de la VIP | hote=n1 duree=5m 30s fin=2026.12.18 12:12:43

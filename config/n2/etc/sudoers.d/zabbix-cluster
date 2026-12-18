@@ -1,0 +1,2 @@
+# Ansible managed
+zabbix ALL=(root) NOPASSWD: /usr/sbin/crm_node -p

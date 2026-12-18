@@ -1,0 +1,338 @@
+# Releve apres-entrainement, 2026-12-18 10:10:00
+
+##### PC (6 essais comme un client)
+essai 1 : HTTP 200, 184 octets, 0.001103 s
+essai 2 : HTTP 200, 184 octets, 0.000487 s
+essai 3 : HTTP 200, 184 octets, 0.000435 s
+essai 4 : HTTP 200, 184 octets, 0.000398 s
+essai 5 : HTTP 200, 184 octets, 0.000403 s
+essai 6 : HTTP 200, 184 octets, 0.000355 s
+
+##### adm
+
+$ arping -c 3 -I enp0s8 192.168.56.100
+ARPING 192.168.56.100 from 192.168.56.10 enp0s8
+Unicast reply from 192.168.56.100 [08:00:27:83:89:1A]  0.673ms
+Unicast reply from 192.168.56.100 [08:00:27:83:89:1A]  0.716ms
+Unicast reply from 192.168.56.100 [08:00:27:83:89:1A]  0.722ms
+Sent 3 probes (1 broadcast(s))
+Received 3 response(s)
+
+$ ip neigh show
+10.0.2.3 dev enp0s3 lladdr 52:54:00:12:35:00 STALE 
+192.168.56.11 dev enp0s8 lladdr 08:00:27:83:89:1a REACHABLE 
+10.0.2.2 dev enp0s3 lladdr 52:54:00:12:35:00 STALE 
+192.168.56.100 dev enp0s8 lladdr 08:00:27:83:89:1a REACHABLE 
+192.168.56.1 dev enp0s8 lladdr 0a:00:27:00:00:00 REACHABLE 
+192.168.56.12 dev enp0s8 lladdr 08:00:27:73:b1:1d REACHABLE 
+fe80::2 dev enp0s3 lladdr 52:54:00:12:35:00 router STALE 
+
+$ curl -s -m 4 -i http://192.168.56.100/
+HTTP/1.1 200 OK
+Server: nginx/1.22.1
+Date: Fri, 18 Dec 2026 09:10:04 GMT
+Content-Type: text/html
+Content-Length: 184
+Last-Modified: Wed, 16 Dec 2026 10:40:25 GMT
+Connection: keep-alive
+ETag: "6b226a99-b8"
+X-Served-By: n1
+X-App-Version: 1.1
+Accept-Ranges: bytes
+
+<!doctype html><html lang="fr"><meta charset="utf-8">
+<title>OreadeTrack</title>
+<h1>OreadeTrack — version 1.1</h1>
+<p>Servi par : <strong>n1</strong></p>
+<p>Deploye par Ansible</p>
+
+$ curl -s -m 4 -i http://192.168.56.100/health
+HTTP/1.1 200 OK
+Server: nginx/1.22.1
+Date: Fri, 18 Dec 2026 09:10:04 GMT
+Content-Type: text/plain
+Content-Length: 3
+Connection: keep-alive
+X-Served-By: n1
+X-App-Version: 1.1
+
+ok
+
+$ zabbix_get -s 192.168.56.11 -k cluster.vip.local
+1
+
+$ zabbix_get -s 192.168.56.12 -k cluster.vip.local
+0
+
+$ tail -n 8 /var/log/zabbix/alerts.log
+2026-12-18 00:59:42 | astreinte | PROBLEM: Split-brain suspecté | severite=Disaster hote=n1 debut=2026.12.18 00:59:42
+2026-12-18 01:00:10 | astreinte | RESOLVED: VIP indisponible | hote=Zabbix server duree=1m 0s fin=2026.12.18 01:00:09
+2026-12-18 01:00:13 | astreinte | RESOLVED: Split-brain suspecté | hote=n1 duree=30s fin=2026.12.18 01:00:12
+2026-12-18 01:25:42 | astreinte | PROBLEM: VIP indisponible | severite=Disaster hote=Zabbix server debut=2026.12.18 01:25:42
+2026-12-18 01:26:09 | astreinte | RESOLVED: VIP indisponible | hote=Zabbix server duree=27s fin=2026.12.18 01:26:09
+2026-12-18 09:33:40 | astreinte | PROBLEM: Cluster dégradé | severite=High hote=n1 debut=2026.12.18 09:33:40
+2026-12-18 09:33:43 | astreinte | PROBLEM: Bascule de la VIP | severite=Warning hote=n1 debut=2026.12.18 09:33:43
+2026-12-18 09:34:13 | astreinte | PROBLEM: Split-brain suspecté | severite=Disaster hote=n1 debut=2026.12.18 09:34:13
+
+##### n1
+
+$ ip -4 -br addr show enp0s8
+enp0s8           UP             192.168.56.11/24 192.168.56.100/24 
+
+$ crm_mon -1 -r -f
+Status of pacemakerd: 'Pacemaker is running' (last updated 2026-12-18 10:10:00 +01:00)
+Cluster Summary:
+  * Stack: corosync
+  * Current DC: n2 (version 2.1.5-a3f44794f94) - partition with quorum
+  * Last updated: Fri Dec 18 10:10:00 2026
+  * Last change:  Fri Dec 18 01:25:59 2026 by root via cibadmin on n1
+  * 2 nodes configured
+  * 2 resource instances configured
+
+Node List:
+  * Online: [ n1 n2 ]
+
+Full List of Resources:
+  * Resource Group: oreade_web:
+    * oreade_vip	(ocf:heartbeat:IPaddr2):	 Started n1
+    * oreade_nginx	(systemd:nginx):	 Started n1
+
+Migration Summary:
+
+$ pcs constraint
+Location Constraints:
+  Resource: oreade_web
+    Enabled on:
+      Node: n1 (score:50)
+Ordering Constraints:
+Colocation Constraints:
+Ticket Constraints:
+
+$ corosync-cfgtool -s
+Local node ID 1, transport knet
+LINK ID 0 udp
+	addr	= 192.168.56.11
+	status:
+		nodeid:          1:	localhost
+		nodeid:          2:	connected
+
+$ corosync-quorumtool -s
+Quorum information
+------------------
+Date:             Fri Dec 18 10:10:01 2026
+Quorum provider:  corosync_votequorum
+Nodes:            2
+Node ID:          1
+Ring ID:          1.54
+Quorate:          Yes
+
+Votequorum information
+----------------------
+Expected votes:   2
+Highest expected: 2
+Total votes:      2
+Quorum:           1  
+Flags:            2Node Quorate WaitForAll 
+
+Membership information
+----------------------
+    Nodeid      Votes Name
+         1          1 n1 (local)
+         2          1 n2
+
+$ nft list ruleset
+
+$ timeout 3 tcpdump -c 6 -ni enp0s8 udp port 5405
+tcpdump: verbose output suppressed, use -v[v]... for full protocol decode
+listening on enp0s8, link-type EN10MB (Ethernet), snapshot length 262144 bytes
+10:10:01.606523 IP 192.168.56.12.5405 > 192.168.56.11.5405: UDP, length 80
+10:10:01.606602 IP 192.168.56.11.5405 > 192.168.56.12.5405: UDP, length 80
+10:10:01.701857 IP 192.168.56.11.5405 > 192.168.56.12.5405: UDP, length 96
+10:10:01.897694 IP 192.168.56.11.5405 > 192.168.56.12.5405: UDP, length 80
+10:10:01.897977 IP 192.168.56.12.5405 > 192.168.56.11.5405: UDP, length 80
+10:10:02.062879 IP 192.168.56.11.5405 > 192.168.56.12.5405: UDP, length 128
+6 packets captured
+10 packets received by filter
+0 packets dropped by kernel
+
+$ ss -lntp
+State  Recv-Q Send-Q Local Address:Port  Peer Address:PortProcess                                                   
+LISTEN 0      4096   127.0.0.53%lo:53         0.0.0.0:*    users:(("systemd-resolve",pid=315,fd=18))                
+LISTEN 0      4096      127.0.0.54:53         0.0.0.0:*    users:(("systemd-resolve",pid=315,fd=20))                
+LISTEN 0      128          0.0.0.0:2224       0.0.0.0:*    users:(("pcsd",pid=471,fd=38))                           
+LISTEN 0      4096         0.0.0.0:5355       0.0.0.0:*    users:(("systemd-resolve",pid=315,fd=12))                
+LISTEN 0      128          0.0.0.0:22         0.0.0.0:*    users:(("sshd",pid=434,fd=3))                            
+LISTEN 0      511          0.0.0.0:80         0.0.0.0:*    users:(("nginx",pid=10976,fd=5),("nginx",pid=10975,fd=5))
+LISTEN 0      4096               *:10050            *:*    users:(("zabbix_agent2",pid=432,fd=8))                   
+LISTEN 0      128             [::]:2224          [::]:*    users:(("pcsd",pid=471,fd=39))                           
+LISTEN 0      4096            [::]:5355          [::]:*    users:(("systemd-resolve",pid=315,fd=14))                
+LISTEN 0      128             [::]:22            [::]:*    users:(("sshd",pid=434,fd=4))                            
+
+$ systemctl is-active nginx corosync pacemaker zabbix-agent2
+active
+active
+active
+active
+
+$ curl -s -m 3 -i http://127.0.0.1/
+HTTP/1.1 200 OK
+Server: nginx/1.22.1
+Date: Fri, 18 Dec 2026 09:10:02 GMT
+Content-Type: text/html
+Content-Length: 184
+Last-Modified: Wed, 16 Dec 2026 10:40:25 GMT
+Connection: keep-alive
+ETag: "6b226a99-b8"
+X-Served-By: n1
+X-App-Version: 1.1
+Accept-Ranges: bytes
+
+<!doctype html><html lang="fr"><meta charset="utf-8">
+<title>OreadeTrack</title>
+<h1>OreadeTrack — version 1.1</h1>
+<p>Servi par : <strong>n1</strong></p>
+<p>Deploye par Ansible</p>
+
+$ md5sum /etc/nginx/nginx.conf /etc/nginx/sites-enabled/oreade /var/www/oreade/index.html
+e5398edc0b51497dba606859fb13a86e  /etc/nginx/nginx.conf
+e3a7681644de5a51ef89b0c8df8a11db  /etc/nginx/sites-enabled/oreade
+e1bed8fab30ef21f8bbfd0d8f6cba6e6  /var/www/oreade/index.html
+
+$ df -h /
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda1       9.7G  2.1G  7.2G  23% /
+
+$ free -m
+               total        used        free      shared  buff/cache   available
+Mem:             960         613         255          32         273         347
+Swap:              0           0           0
+
+$ journalctl -p err --since -1h --no-pager -n 15
+Dec 18 09:31:46 n1 kernel: [drm:vmw_host_printf [vmwgfx]] *ERROR* Failed to send host log message.
+Dec 18 09:31:47 n1 kernel: platform regulatory.0: firmware: failed to load regulatory.db (-2)
+Dec 18 09:31:47 n1 kernel: firmware_class: See https://wiki.debian.org/Firmware for information about missing firmware
+Dec 18 09:31:47 n1 kernel: platform regulatory.0: firmware: failed to load regulatory.db (-2)
+
+##### n2
+
+$ ip -4 -br addr show enp0s8
+enp0s8           UP             192.168.56.12/24 
+
+$ crm_mon -1 -r -f
+Status of pacemakerd: 'Pacemaker is running' (last updated 2026-12-18 10:10:00 +01:00)
+Cluster Summary:
+  * Stack: corosync
+  * Current DC: n2 (version 2.1.5-a3f44794f94) - partition with quorum
+  * Last updated: Fri Dec 18 10:10:00 2026
+  * Last change:  Fri Dec 18 01:25:59 2026 by root via cibadmin on n1
+  * 2 nodes configured
+  * 2 resource instances configured
+
+Node List:
+  * Online: [ n1 n2 ]
+
+Full List of Resources:
+  * Resource Group: oreade_web:
+    * oreade_vip	(ocf:heartbeat:IPaddr2):	 Started n1
+    * oreade_nginx	(systemd:nginx):	 Started n1
+
+Migration Summary:
+
+$ pcs constraint
+Location Constraints:
+  Resource: oreade_web
+    Enabled on:
+      Node: n1 (score:50)
+Ordering Constraints:
+Colocation Constraints:
+Ticket Constraints:
+
+$ corosync-cfgtool -s
+Local node ID 2, transport knet
+LINK ID 0 udp
+	addr	= 192.168.56.12
+	status:
+		nodeid:          1:	connected
+		nodeid:          2:	localhost
+
+$ corosync-quorumtool -s
+Quorum information
+------------------
+Date:             Fri Dec 18 10:10:01 2026
+Quorum provider:  corosync_votequorum
+Nodes:            2
+Node ID:          2
+Ring ID:          1.54
+Quorate:          Yes
+
+Votequorum information
+----------------------
+Expected votes:   2
+Highest expected: 2
+Total votes:      2
+Quorum:           1  
+Flags:            2Node Quorate WaitForAll 
+
+Membership information
+----------------------
+    Nodeid      Votes Name
+         1          1 n1
+         2          1 n2 (local)
+
+$ nft list ruleset
+
+$ timeout 3 tcpdump -c 6 -ni enp0s8 udp port 5405
+tcpdump: verbose output suppressed, use -v[v]... for full protocol decode
+listening on enp0s8, link-type EN10MB (Ethernet), snapshot length 262144 bytes
+10:10:01.498728 IP 192.168.56.11.5405 > 192.168.56.12.5405: UDP, length 128
+10:10:01.498871 IP 192.168.56.12.5405 > 192.168.56.11.5405: UDP, length 128
+10:10:01.603656 IP 192.168.56.12.5405 > 192.168.56.11.5405: UDP, length 80
+10:10:01.603867 IP 192.168.56.11.5405 > 192.168.56.12.5405: UDP, length 80
+10:10:01.699135 IP 192.168.56.11.5405 > 192.168.56.12.5405: UDP, length 96
+10:10:01.895001 IP 192.168.56.11.5405 > 192.168.56.12.5405: UDP, length 80
+6 packets captured
+12 packets received by filter
+0 packets dropped by kernel
+
+$ ss -lntp
+State  Recv-Q Send-Q Local Address:Port  Peer Address:PortProcess                                   
+LISTEN 0      128          0.0.0.0:22         0.0.0.0:*    users:(("sshd",pid=446,fd=3))            
+LISTEN 0      4096         0.0.0.0:5355       0.0.0.0:*    users:(("systemd-resolve",pid=324,fd=12))
+LISTEN 0      128          0.0.0.0:2224       0.0.0.0:*    users:(("pcsd",pid=472,fd=38))           
+LISTEN 0      4096   127.0.0.53%lo:53         0.0.0.0:*    users:(("systemd-resolve",pid=324,fd=18))
+LISTEN 0      4096      127.0.0.54:53         0.0.0.0:*    users:(("systemd-resolve",pid=324,fd=20))
+LISTEN 0      128             [::]:22            [::]:*    users:(("sshd",pid=446,fd=4))            
+LISTEN 0      4096            [::]:5355          [::]:*    users:(("systemd-resolve",pid=324,fd=14))
+LISTEN 0      128             [::]:2224          [::]:*    users:(("pcsd",pid=472,fd=39))           
+LISTEN 0      4096               *:10050            *:*    users:(("zabbix_agent2",pid=431,fd=8))   
+
+$ systemctl is-active nginx corosync pacemaker zabbix-agent2
+inactive
+active
+active
+active
+
+$ curl -s -m 3 -i http://127.0.0.1/
+
+$ md5sum /etc/nginx/nginx.conf /etc/nginx/sites-enabled/oreade /var/www/oreade/index.html
+e5398edc0b51497dba606859fb13a86e  /etc/nginx/nginx.conf
+e3a7681644de5a51ef89b0c8df8a11db  /etc/nginx/sites-enabled/oreade
+ed465330fbe2a36eaf9f39e992a887ba  /var/www/oreade/index.html
+
+$ df -h /
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda1       9.7G  2.1G  7.2G  23% /
+
+$ free -m
+               total        used        free      shared  buff/cache   available
+Mem:             960         639         230          47         287         321
+Swap:              0           0           0
+
+$ journalctl -p err --since -1h --no-pager -n 15
+Dec 18 09:31:46 n2 kernel: [drm:vmw_host_printf [vmwgfx]] *ERROR* Failed to send host log message.
+Dec 18 09:31:47 n2 kernel: platform regulatory.0: firmware: failed to load regulatory.db (-2)
+Dec 18 09:31:47 n2 kernel: firmware_class: See https://wiki.debian.org/Firmware for information about missing firmware
+Dec 18 09:31:47 n2 kernel: platform regulatory.0: firmware: failed to load regulatory.db (-2)
+Dec 18 10:09:51 n2 pacemaker-schedulerd[462]:  error: ocf resource oreade_vip might be active on 2 nodes (attempting recovery)
+Dec 18 10:09:51 n2 pacemaker-schedulerd[462]:  error: systemd resource oreade_nginx might be active on 2 nodes (attempting recovery)
+Dec 18 10:09:51 n2 pacemaker-schedulerd[462]:  error: Calculated transition 4 (with errors), saving inputs in /var/lib/pacemaker/pengine/pe-error-0.bz2
