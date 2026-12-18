@@ -16,7 +16,7 @@ Lab : adm = 192.168.56.10 (Zabbix), n1 = 192.168.56.11, n2 = 192.168.56.12, VIP 
 
 **Actions autorisées** sans escalade : A COMPLETER
 
-**À ne surtout pas faire** : A COMPLETER
+**À ne surtout pas faire** : redémarrer les VM « pour voir » : on ne sait plus d'où ça vient et ça peut revenir.
 
 **Escalade** : David Tang, au bout de 5 minutes.
 
@@ -34,7 +34,7 @@ Lab : adm = 192.168.56.10 (Zabbix), n1 = 192.168.56.11, n2 = 192.168.56.12, VIP 
 
 **Actions autorisées** sans escalade : A COMPLETER
 
-**À ne surtout pas faire** : A COMPLETER
+**À ne surtout pas faire** : forcer le service sur les deux noeuds : les clients tombent sur l'un ou l'autre, au hasard. Ne pas redémarrer les VM non plus, on ne sait plus d'où ça vient.
 
 **Escalade** : David Tang, au bout de 5 minutes.
 
@@ -52,9 +52,9 @@ Lab : adm = 192.168.56.10 (Zabbix), n1 = 192.168.56.11, n2 = 192.168.56.12, VIP 
 
 **Actions autorisées** sans escalade : A COMPLETER
 
-**À ne surtout pas faire** : A COMPLETER
+**À ne surtout pas faire** : redémarrer le noeud qui reste : le site est coupé, il n'y a plus personne pour prendre le relais.
 
-**Escalade** : A COMPLETER
+**Escalade** : David Tang, le matin, tant que le site fonctionne. Si le site ne répond plus, suivre la fiche « VIP indisponible ».
 
 ## Alerte : Bascule de la VIP — sévérité Warning
 
@@ -70,7 +70,7 @@ Lab : adm = 192.168.56.10 (Zabbix), n1 = 192.168.56.11, n2 = 192.168.56.12, VIP 
 
 **Actions autorisées** sans escalade : A COMPLETER
 
-**À ne surtout pas faire** : A COMPLETER
+**À ne surtout pas faire** : remettre tout de suite le site sur n1 : il faut d'abord chercher pourquoi n1 a planté.
 
-**Escalade** : A COMPLETER
+**Escalade** : David Tang, le matin, tant que le site fonctionne. Si le site ne répond plus, suivre la fiche « VIP indisponible ».
 
