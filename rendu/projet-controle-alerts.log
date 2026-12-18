@@ -1,0 +1,10 @@
+2026-12-18 00:45:12 | astreinte | PROBLEM: Split-brain suspecté | severite=Disaster hote=n1 debut=2026.12.18 00:45:12
+2026-12-18 00:45:14 | astreinte | RESOLVED: Split-brain suspecté | hote=n1 duree=1s fin=2026.12.18 00:45:13
+2026-12-18 00:45:14 | astreinte | PROBLEM: Bascule de la VIP | severite=Warning hote=n1 debut=2026.12.18 00:45:13
+2026-12-18 00:45:43 | astreinte | PROBLEM: Split-brain suspecté | severite=Disaster hote=n1 debut=2026.12.18 00:45:42
+2026-12-18 00:45:43 | astreinte | RESOLVED: Bascule de la VIP | hote=n1 duree=29s fin=2026.12.18 00:45:42
+2026-12-18 00:45:44 | astreinte | PROBLEM: Bascule de la VIP | severite=Warning hote=n1 debut=2026.12.18 00:45:43
+2026-12-18 00:45:47 | astreinte | RESOLVED: Split-brain suspecté | hote=n1 duree=1s fin=2026.12.18 00:45:43
+2026-12-18 00:50:43 | astreinte | RESOLVED: Bascule de la VIP | hote=n1 duree=4m 59s fin=2026.12.18 00:50:42
+2026-12-18 00:51:13 | astreinte | PROBLEM: Bascule de la VIP | severite=Warning hote=n1 debut=2026.12.18 00:51:13
+2026-12-18 00:56:13 | astreinte | RESOLVED: Bascule de la VIP | hote=n1 duree=5m 0s fin=2026.12.18 00:56:13

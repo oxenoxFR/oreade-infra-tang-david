@@ -1,2 +1,5 @@
 *.retry
 *.log
+
+# Les journaux du rendu doivent etre versionnes
+!rendu/*.log

@@ -1,0 +1,4 @@
+2026-12-18 00:39:42 | astreinte | PROBLEM: VIP indisponible | severite=Disaster hote=Zabbix server debut=2026.12.18 00:39:42
+2026-12-18 00:39:43 | astreinte | PROBLEM: Split-brain suspecté | severite=Disaster hote=n1 debut=2026.12.18 00:39:42
+2026-12-18 00:40:09 | astreinte | RESOLVED: VIP indisponible | hote=Zabbix server duree=27s fin=2026.12.18 00:40:09
+2026-12-18 00:40:12 | astreinte | RESOLVED: Split-brain suspecté | hote=n1 duree=30s fin=2026.12.18 00:40:12
